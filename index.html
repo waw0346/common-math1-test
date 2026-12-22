@@ -94,7 +94,7 @@ const SID=Math.random().toString(36).slice(2,8);
 function ping(ev,x){ try{ if(!CFG.form||!CFG.form.url) return; const f=new FormData(), e=CFG.form.entry, P=new URLSearchParams(location.search);
   const v={version:'EV'+CFG.version, test:ev, grade:P.get('src')||(document.referrer?new URL(document.referrer).hostname:'direct'), score:0, subs:x||'-', answers:SID, times:'-', total:'-', device:`${navigator.userAgent.includes('Mobile')?'mobile':'pc'} ${screen.width}x${screen.height}`};
   Object.entries(v).forEach(([k,val])=>{ if(e[k]) f.append(e[k],String(val)); });
-  if(navigator.sendBeacon){ navigator.sendBeacon(CFG.form.url,f); } else fetch(CFG.form.url,{method:'POST',mode:'no-cors',body:f}).catch(()=>{}); }catch(_){} }
+  fetch(CFG.form.url,{method:'POST',mode:'no-cors',body:f,keepalive:true}).catch(()=>{}); }catch(_){} }
 window.addEventListener('pagehide',()=>{ if(typeof S!=='undefined' && S && !S.done && !window.__quitSent){ window.__quitSent=1; ping('quit',`${S.t}-${S.m} q${S.i+1}/${S.ids.length} ${Math.round((Date.now()-S.t0)/1000)}s`); } });
 function start(){
   ping('start',document.querySelector('input[name=t]:checked').value+'-'+document.querySelector('input[name=m]:checked').value);
